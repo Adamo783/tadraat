@@ -15,6 +15,8 @@ Lire `docs/ARCHITECTURE.md` avant d'ajouter un module ou un système. Pour une f
 
 ## C++ ou Blueprint
 
+Le projet commence **sans C++**. Le tableau dit où irait chaque chose une fois le C++ adopté ; d'ici là, tout se fait en Blueprint, avec des composants et des interfaces petits, faciles à migrer. Les règles C++ ci-dessous ne s'appliquent qu'ensuite.
+
 | En C++ | En Blueprint |
 |---|---|
 | Règles du jeu, état sauvegardé ou répliqué | Assemblage de composants, réglages |

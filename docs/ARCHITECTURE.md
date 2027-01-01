@@ -1,6 +1,6 @@
 # Architecture de TADDART (proposition)
 
-Statut : proposition à valider à la création du projet Unreal. Rien n'est encore implémenté ni testé.
+Statut : projet Blueprint créé (`Taddart.uproject`), premier village en volumes construit par `Content/Python/taddart_village`. Pas encore exécuté dans Unreal.
 
 ## Principe
 
@@ -29,7 +29,8 @@ Gameplay Ability System et Mass ne sont pas retenus par défaut. GAS se justifie
 <racine du dépôt>/
   Taddart.uproject
   Config/
-  Source/
+  Tools/              scripts Windows
+  Source/             seulement si le C++ devient nécessaire
     Taddart/          module runtime : règles du jeu
     TaddartEditor/    module éditeur : validateurs, outils
     TaddartTests/     tests automatisés (jamais livré)
@@ -47,14 +48,15 @@ Gameplay Ability System et Mass ne sont pas retenus par défaut. GAS se justifie
 - Un Blueprint hérite d'une classe C++ de TADDART quand il porte une règle du jeu. Le C++ ne référence jamais un Blueprint par son chemin.
 - Les systèmes globaux sont des Subsystems, pas des singletons ni des managers posés dans le niveau.
 
-## Ordre de mise en place sur le PC
+## Mise en place sur le PC
 
-1. Installer Unreal Engine 5.9, Visual Studio et Git pour Windows (avec Git LFS).
-2. Créer le projet C++ vide `Taddart` à la racine du dépôt.
-3. Ajouter `.gitignore`, `.gitattributes` et Git LFS **avant** le premier asset binaire.
-4. Activer `ModelContextProtocol` et `AllToolsets`, générer `.mcp.json`.
-5. Lancer `check-env.ps1`, puis la recette de mise en service de la skill `taddart-quality-assurance`.
-6. Seulement ensuite, commencer le jeu.
+1. Installer Unreal Engine 5.9 (avec Templates and Feature Packs) et Git pour Windows. Visual Studio est inutile tant que le projet n'a pas de C++.
+2. Cloner le dépôt et lancer `Tools/Setup-Taddart.ps1`.
+3. Suivre la mise en service de la skill `taddart-quality-assurance`.
+
+Le personnage jouable vient du modèle Third Person d'Epic, copié depuis le moteur local et exclu de Git. Il sera remplacé par le personnage de TADDART.
+
+`L_Village` n'est construit qu'une fois. Ensuite le niveau se modifie dans l'éditeur, pas dans `layout.py`.
 
 ## Décisions à prendre par le porteur du projet
 

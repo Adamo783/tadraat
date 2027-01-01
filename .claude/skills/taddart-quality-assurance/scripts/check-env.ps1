@@ -30,8 +30,8 @@ if (Test-Path $vswhere) {
     if ($vs) {
         $msvc = (Get-ChildItem (Join-Path $vs 'VC\Tools\MSVC') -ErrorAction SilentlyContinue).Name -join ', '
         Report 'OK' 'Visual Studio C++' "$vs (MSVC $msvc)"
-    } else { Report 'FAIL' 'Visual Studio C++' 'installed without the C++ tools' }
-} else { Report 'FAIL' 'Visual Studio C++' 'not found' }
+    } else { Report 'WARN' 'Visual Studio C++' 'installed without the C++ tools (only needed for C++)' }
+} else { Report 'WARN' 'Visual Studio C++' 'not found (only needed for C++)' }
 
 # Git, Git LFS, bash (used by the plugins' SessionStart hooks)
 if (Get-Command git -ErrorAction SilentlyContinue) {

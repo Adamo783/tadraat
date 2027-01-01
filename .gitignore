@@ -1,0 +1,25 @@
+# Unreal: generated
+/Binaries/
+/Build/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Plugins/*/Binaries/
+/Plugins/*/Intermediate/
+.vs/
+.vscode/
+*.sln
+*.slnx
+__pycache__/
+
+# Epic template content: copied from the local engine by Tools/Setup-Taddart.ps1.
+# Not ours to redistribute in a public repository.
+/Content/Characters/
+/Content/Input/
+/Content/LevelPrototyping/
+/Content/ThirdPerson/
+/Content/Variant_*/
+/Content/__ExternalActors__/ThirdPerson/
+/Content/__ExternalActors__/Variant_*/
+/Content/__ExternalObjects__/ThirdPerson/
+/Content/__ExternalObjects__/Variant_*/

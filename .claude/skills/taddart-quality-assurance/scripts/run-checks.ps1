@@ -25,7 +25,8 @@ function Invoke-Step([string]$Name, [string]$Exe, [string]$Arguments) {
     if ($p.ExitCode -ne 0) { Write-Host "FAILED: $Name (exit code $($p.ExitCode)). Logs: $out"; exit 1 }
 }
 
-if (-not $SkipBuild) {
+if (-not (Test-Path (Join-Path $uproject.DirectoryName 'Source'))) { Write-Host '== C++ build: skipped, Blueprint-only project' }
+elseif (-not $SkipBuild) {
     $target = Get-ChildItem (Join-Path $uproject.DirectoryName 'Source') -Filter *Editor.Target.cs -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $target) { throw 'No *Editor.Target.cs in Source; use -SkipBuild for a Blueprint-only project' }
     $targetName = $target.Name -replace '\.Target\.cs$', ''
